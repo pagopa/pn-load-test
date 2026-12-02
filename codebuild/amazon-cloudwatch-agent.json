@@ -1,6 +1,6 @@
 {
 	"agent": {
-		"run_as_user": "root"
+		"run_as_user": "node"
 	},
 	"metrics": {
 		"namespace": "k6.io",

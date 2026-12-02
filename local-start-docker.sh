@@ -24,7 +24,14 @@ if ( [ "$execution_or_download" == "run" ] ) then
 
   echo "======= Rebuild Image"
   docker build --rm -t k6 .
-  
+
+  # The image runs as a non-root user: when this script runs as root (sudo), the output folder
+  # belongs to root, so hand it over to the container user to let k6 write its results.
+  if [ "$(id -u)" -eq 0 ]; then
+    chown "$(docker run --rm --entrypoint id k6 -u):$(docker run --rm --entrypoint id k6 -g)" \
+      $(pwd)/outputs/$output_subfolder
+  fi
+
   echo "======= Run K6"
   docker run --rm -ti --env-file $credentials_files \
     -v $(pwd)/outputs/$output_subfolder:/outputs/ \
@@ -41,9 +48,10 @@ elif ( [ "$execution_or_download" == "download" ] ) then
   docker build --rm -t k6 .
   
   echo "======= Download statistics"
-  docker run --rm -ti \
+  # Run as the invoking user, so the container can read its ~/.aws and write into its outputs.
+  docker run --rm -ti --user "$(id -u):$(id -g)" -e HOME=/home/node \
     -v $(pwd)/outputs/$output_subfolder:/outputs/ \
-    -v "${LOCAL_HOME}/.aws":/root/.aws \
+    -v "${LOCAL_HOME}/.aws":/home/node/.aws \
     --entrypoint /tests/get_test_metrics/get_test_metrics_by_folder.sh \
     k6 \
     -f /outputs/ \
@@ -51,9 +59,10 @@ elif ( [ "$execution_or_download" == "download" ] ) then
     -p sso_pn-core-dev \
     -c sso_pn-confinfo-dev
 elif ( [ "$execution_or_download" == "clean_dlq" ] ) then
-  docker run --rm -ti \
+  # Run as the invoking user, so the container can read its ~/.aws and write into its outputs.
+  docker run --rm -ti --user "$(id -u):$(id -g)" -e HOME=/home/node \
     -v $(pwd)/outputs/$output_subfolder:/outputs/ \
-    -v "${LOCAL_HOME}/.aws":/root/.aws \
+    -v "${LOCAL_HOME}/.aws":/home/node/.aws \
     --entrypoint /tests/get_test_metrics/clean_dlq.sh \
     k6 \
     -f /outputs/ \
