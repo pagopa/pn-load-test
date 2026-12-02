@@ -37,22 +37,27 @@ RUN pip install boto3
 COPY --from=builder /root/go/bin/k6 /usr/bin/k6
 
 COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
-COPY --from=builder /opt/aws/amazon-cloudwatch-agent /opt/aws/amazon-cloudwatch-agent
-COPY codebuild/amazon-cloudwatch-agent.json /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+# The CloudWatch agent writes its generated config, logs and state under its own folder,
+# so it must be owned by the non-root user that runs the container.
+COPY --from=builder --chown=node:node /opt/aws/amazon-cloudwatch-agent /opt/aws/amazon-cloudwatch-agent
+COPY --chown=node:node codebuild/amazon-cloudwatch-agent.json /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
 
 
 COPY src /tests/src
 
 COPY docker-entry-point.sh /tests
-RUN chmod u+x /tests/docker-entry-point.sh
+RUN chmod 755 /tests/docker-entry-point.sh
 
-COPY get_test_metrics /tests/get_test_metrics 
-RUN chmod u+x /tests/get_test_metrics/*.sh
+COPY get_test_metrics /tests/get_test_metrics
+RUN chmod 755 /tests/get_test_metrics/*.sh
 
 WORKDIR /tests/
 
 ENV RUN_IN_CONTAINER=true
 ENV AWS_REGION=eu-south-1
+
+# Run as the unprivileged "node" user (uid 1000) provided by the base image, never as root.
+USER node
 
 ENTRYPOINT [ "/tests/docker-entry-point.sh" ]
 
