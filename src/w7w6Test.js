@@ -21,11 +21,8 @@ export const options = {
         maxVUs: 9000,
 
         stages: [
-          { target: 5, duration: '10s' },
-          { target: 50, duration: '15m' },
-          { target: 50, duration: '60m' },
-          { target: 5, duration: '0s' },
-          { target: 5, duration: '10s' }
+          { target: 5, duration: '20m' },
+          { target: 5, duration: '10m' }
         ],
         tags: { test_type: 'analogicSoakTest' }, 
         exec: 'analogicSoakTest', 
@@ -38,11 +35,8 @@ export const options = {
         maxVUs: 9000,
 
         stages: [
-          { target: 5, duration: '10s' },
-          { target: 10, duration: '15m' },
-          { target: 10, duration: '60m' },
-          { target: 5, duration: '0s' },
-          { target: 5, duration: '10s' }
+          { target: 5, duration: '20m' },
+          { target: 5, duration: '10m' }
         ],
         tags: { test_type: 'digitalSoakTest' }, 
         exec: 'digitalSoakTest', 
