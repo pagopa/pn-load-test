@@ -349,7 +349,7 @@ export function internalPreloadFile(onlyPreloadUrl, otherFile) {
    
 }
 
-let address = ['Via@OK-Retry_890','Via@OK-Giacenza-lte10_890','Via@OK-Giacenza-gt10-23L_890','Via@OK_890','Via@OK_AR'];
+let address = ['Via@OK_AR'];
 
 export function internalSendNotification() {
 
@@ -358,8 +358,7 @@ export function internalSendNotification() {
     notificationRequest.documents[0].ref.key = resultPreload.key;
     notificationRequest.documents[0].digests.sha256 = sha256;
 
-    notificationRequest.recipients[0].recipientType = "PG";
-    notificationRequest.recipients[0].taxId ='28223913097';
+    notificationRequest.recipients[0].taxId ='NVDLVK91L50E991P';
     notificationRequest.recipients[0].physicalAddress.address = address[exec.scenario.iterationInTest % address.length]
 
 
