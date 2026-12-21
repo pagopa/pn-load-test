@@ -359,7 +359,7 @@ export function internalSendNotification() {
     notificationRequest.documents[0].digests.sha256 = sha256;
 
     notificationRequest.recipients[0].taxId ='NVDLVK91L50E991P';
-    notificationRequest.recipients[0].physicalAddress.address = address[exec.scenario.iterationInTest % address.length]
+    notificationRequest.recipients[0].physicalAddress.address = 'Via@OK_890';
 
 
     if(moreAttach && moreAttach !== 'undefined') {
@@ -385,7 +385,7 @@ export function internalSendNotification() {
 
     notificationRequest.recipients[0].physicalAddress.at = 'VIALE C. COLOMBO '+number;
     console.log('ADDRESS: '+notificationRequest.recipients[0].physicalAddress.at);
-    notificationRequest.recipients[0].physicalAddress.address = 'VIALE C. COLOMBO '+number;
+    //notificationRequest.recipients[0].physicalAddress.address = 'VIALE C. COLOMBO '+number;
     /*notificationRequest.recipients[0].physicalAddress.zip = '00100';
     notificationRequest.recipients[0].physicalAddress.municipality = 'roma';
     notificationRequest.recipients[0].physicalAddress.municipalityDetails = 'roma';
